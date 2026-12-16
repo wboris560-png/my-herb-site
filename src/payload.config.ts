@@ -63,10 +63,11 @@ i18n: {
   supportedLanguages: { ru },
 fallbackLanguage: 'ru',
 },
-  db: vercelPostgresAdapter({
+    db: vercelPostgresAdapter({
     pool: {
       connectionString: process.env.POSTGRES_URL || '',
     },
+    push: true,
   }),
   collections: [Pages, Posts, Media, Categories, Users],
   cors: [getServerSideURL()].filter(Boolean),
